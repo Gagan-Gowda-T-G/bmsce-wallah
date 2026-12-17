@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { auth } from "@/lib/firebase";
@@ -20,7 +20,7 @@ const TYPES = [
   { key: "endsem", label: "End Sem", color: "green" },
 ];
 
-export default function QuestionPapersPage() {
+function QuestionPapersContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const courseId = searchParams.get("courseId");
@@ -235,5 +235,18 @@ export default function QuestionPapersPage() {
         </div>
       </main>
     </div>
+  );
+}
+export default function QuestionPapersPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="w-10 h-10 border-4 border-blue-200 border-t-blue-600 rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <QuestionPapersContent />
+    </Suspense>
   );
 }
